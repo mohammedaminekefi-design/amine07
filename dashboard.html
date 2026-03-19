@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Fly Scanner</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">✈️ Fly Scanner</div>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#booking">Book</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="user-profile" id="userProfile">
+                <img id="profilePic" src="" alt="Profile" class="profile-pic">
+                <span id="profileNameDash"></span>
+                <button id="logoutBtnDash" class="btn-primary">Logout</button>
+            </div>
+        </nav>
+    </header>
+
+    <section class="dashboard-hero">
+        <div class="dashboard-content">
+            <h1>Welcome Back!</h1>
+            <div class="profile-card">
+                <img id="largeProfilePic" src="" alt="Profile" class="large-profile-pic">
+                <div class="profile-info">
+                    <h2 id="dashUserName"></h2>
+                    <p id="dashUserEmail"></p>
+                    <a href="index.html#booking" class="cta">Book Flight</a>
+                </div>
+            </div>
+            <div class="recent-section">
+                <h3>Recent Searches</h3>
+                <p>No recent searches. Book a flight to save history!</p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Dashboard script
+        document.addEventListener('DOMContentLoaded', function() {
+            const userData = localStorage.getItem('flyScannerUser');
+            if (!userData) {
+                window.location.href = 'index.html';
+                return;
+            }
+            
+            const currentUser = JSON.parse(userData);
+            
+            // Update profile
+            document.getElementById('profilePic').src = currentUser.picture || '';
+            document.getElementById('profilePic').alt = currentUser.name;
+            document.getElementById('profileNameDash').textContent = currentUser.name;
+            document.getElementById('largeProfilePic').src = currentUser.picture || '';
+            document.getElementById('dashUserName').textContent = currentUser.name;
+            document.getElementById('dashUserEmail').textContent = currentUser.email;
+            
+            // Logout
+            document.getElementById('logoutBtnDash').addEventListener('click', function() {
+                localStorage.removeItem('flyScannerUser');
+                window.location.href = 'index.html';
+            });
+        });
+    </script>
+</body>
+</html>
+
